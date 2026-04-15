@@ -18,6 +18,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/inquiries/{inquiry}/clickup', [InquiryController::class, 'updateClickUp'])->name('inquiries.updateClickUp');
     Route::patch('/inquiries/{inquiry}/project-name', [InquiryController::class, 'updateProjectName'])->name('inquiries.updateProjectName');
     Route::patch('/inquiries/{inquiry}/items/{item}/price', [InquiryController::class, 'updateItemPrice'])->name('inquiries.updateItemPrice');
+    Route::post('/inquiries/{inquiry}/items', [InquiryController::class, 'addItem'])->name('inquiries.addItem');
+    Route::delete('/inquiries/{inquiry}/items/{item}', [InquiryController::class, 'deleteItem'])->name('inquiries.deleteItem');
     Route::delete('/inquiries/{inquiry}', [InquiryController::class, 'destroy'])->name('inquiries.destroy');
 
     // Price Module routes

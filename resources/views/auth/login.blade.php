@@ -11,7 +11,6 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- Email Address -->
         <div class="mb-3">
             <x-input-label for="login" :value="__('Email oder Benutzername')" />
             <x-text-input id="login" class="mt-1 w-100" type="text" name="login" :value="old('login')" required autofocus />

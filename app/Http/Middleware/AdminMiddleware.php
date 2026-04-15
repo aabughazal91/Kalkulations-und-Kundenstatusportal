@@ -16,12 +16,10 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // تحقق إذا كان المستخدم مسجل دخول وهل هو أدمن (role = admin)
         if (Auth::check() && Auth::user()->role === 'admin') {
             return $next($request);
         }
 
-        // إذا لم يكن أدمن، أعد توجيهه للصفحة الرئيسية مع رسالة خطأ
         return redirect('/')->with('error', 'Sie haben keine Berechtigung für diesen Bereich.');
     }
 }

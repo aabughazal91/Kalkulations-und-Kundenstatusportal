@@ -37,7 +37,7 @@ class ClickUpController extends Controller
         if (!$taskData) {
             // معالجة الأخطاء (IHK requirement)
             return back()->withErrors([
-                'clickup_error' => 'Could not fetch task from ClickUp. Please verify the Task ID and your internet connection.'
+                'clickup_error' => 'Die Aufgabe konnte nicht von ClickUp abgerufen werden. Bitte überprüfen Sie die Aufgaben-ID und Ihre Internetverbindung.'
             ]);
         }
 

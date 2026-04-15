@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('price_modules', function (Blueprint $table) {
-            $table->string('type')->default('boolean')->after('price');
+        Schema::table('inquiry_items', function (Blueprint $table) {
+            $table->foreignId('price_module_id')->nullable()->change();
         });
     }
 
@@ -21,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('price_modules', function (Blueprint $table) {
-            $table->dropColumn('type');
+        Schema::table('inquiry_items', function (Blueprint $table) {
+            $table->foreignId('price_module_id')->nullable(false)->change();
         });
     }
 };

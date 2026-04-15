@@ -17,7 +17,15 @@
         @if (Route::has('login'))
             <nav class="position-absolute top-0 end-0 p-4 z-10">
                 @auth
-                    <a href="{{ url('/dashboard') }}" class="btn btn-light btn-sm">Dashboard</a>
+                    <div class="d-flex gap-2 align-items-center">
+                        <a href="{{ url('/dashboard') }}" class="btn btn-light btn-sm">Dashboard</a>
+                        <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-light">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </button>
+                        </form>
+                    </div>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm me-2">Log in</a>
                     @if (Route::has('register'))

@@ -19,14 +19,27 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Max Mustermann',
                 'password' => Hash::make('test1234'),
-                'is_admin' => false,
                 'role' => 'customer',
                 'is_confirmed' => true,
                 'company' => 'Muster GmbH',
                 'phone' => '+49 123 456789',
                 'street' => 'Musterstraße 1',
-                'zip' => '12345',
-                'city' => 'Musterstadt',
+                'zip_city' => '12345 Musterstadt',
+                'email_verified_at' => now(),
+            ]
+        );
+        User::firstOrCreate(
+            ['email' => 'admin@test.com'],
+            [
+                'name' => 'Admin User',
+                'password' => Hash::make('test1234'),
+                'role' => 'admin',
+                'is_confirmed' => true,
+                'company' => 'Admin GmbH',
+                'phone' => '+49 123 456789',
+                'street' => 'Adminstraße 1',
+                'zip_city' => '12345 Adminstadt',
+                'email_verified_at' => now(),
             ]
         );
     }

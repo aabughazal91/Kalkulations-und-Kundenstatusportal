@@ -18,6 +18,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('company')->nullable();
+            $table->string('role')->default('customer'); // [admin, customer]
+            $table->boolean('is_confirmed')->default(false);
+            $table->string('phone')->nullable();
+            $table->string('street')->nullable();
+            $table->string('zip_city')->nullable(); 
             $table->rememberToken();
             $table->timestamps();
         });

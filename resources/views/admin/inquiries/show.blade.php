@@ -28,9 +28,23 @@
                         <tbody>
                             @foreach($inquiry->items as $item)
                             <tr>
-                                <td>{{ $item->priceModule ? $item->priceModule->label_de : 'Unbekannt (Gelöscht)' }}</td>
+                                <td>
+                                    @if($item->priceModule)
+                                        {{ $item->priceModule->label_de }}
+                                    @else
+                                        <span class="badge bg-secondary">Sonstiges</span> {{ $item->customer_choice }}
+                                    @endif
+                                </td>
                                 <td>{{ $item->customer_choice ?? ($item->quantity > 1 ? $item->quantity . ' Stück' : 'Ja') }}</td>
-                                <td class="text-center"></td>
+                                <td class="text-center">
+                                    <form action="{{ route('admin.inquiries.deleteItem', [$inquiry, $item]) }}" method="POST" onsubmit="return confirm('Wirklich löschen?');" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Position löschen">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
                                 <td class="text-end">
                                     <form action="{{ route('admin.inquiries.updateItemPrice', [$inquiry, $item]) }}" method="POST" class="d-inline-flex align-items-center gap-1 justify-content-end">
                                         @csrf
@@ -46,6 +60,34 @@
                             </tr>
                             @endforeach
                         </tbody>
+                        <!-- Sonstiges Section -->
+                        <tr class="table-light">
+                            <td colspan="5">
+                                <strong>Sonstiges / Zusätzliche Positionen</strong>
+                                <form action="{{ route('admin.inquiries.addItem', $inquiry) }}" method="POST" class="mt-3">
+                                    @csrf
+                                    <div class="row g-2">
+                                        <div class="col-md-4">
+                                            <input type="text" name="description" class="form-control form-control-sm" placeholder="Beschreibung (z.B. Redesign, Support)" required>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input type="number" name="quantity" class="form-control form-control-sm" placeholder="Menge" value="1" min="1" required>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="input-group input-group-sm">
+                                                <input type="number" name="price" class="form-control" placeholder="Preis" step="0.01" min="0" required>
+                                                <span class="input-group-text">€</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="submit" class="btn btn-success btn-sm w-100">
+                                                <i class="bi bi-plus-circle"></i> Hinzufügen
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
                         <tfoot class="table-group-divider">
                             <tr>
                                 <th colspan="4" class="text-end fs-5">Gesamtsumme (Brutto):</th>
@@ -134,7 +176,7 @@
         <!-- ClickUp Integration -->
         <div class="card shadow-sm border-secondary">
             <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
-                <h6 class="mb-0"><img src="https://clickup.com/landing/images/logo.svg" height="15" alt="ClickUp"> Integration</h6>
+                <h6 class="mb-0"> ClickUp Integration</h6>
             </div>
             <div class="card-body">
                 <form action="{{ route('admin.inquiries.updateClickUp', $inquiry) }}" method="POST">

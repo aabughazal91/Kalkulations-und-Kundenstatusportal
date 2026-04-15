@@ -149,6 +149,52 @@ class InquiryController extends Controller
         return back()->with('success', 'Preis erfolgreich aktualisiert.');
     }
 
+    public function addItem(Request $request, Inquiry $inquiry)
+    {
+        $request->validate([
+            'description' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:1',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        // Neues Item als "Sonstiges" erstellen (ohne price_module_id)
+        \App\Models\InquiryItem::create([
+            'inquiry_id' => $inquiry->id,
+            'price_module_id' => null, // Sonstiges hat kein Modul
+            'customer_choice' => $request->description, // Beschreibung speichern
+            'price_at_time' => $request->price,
+            'quantity' => $request->quantity,
+        ]);
+
+        // Gesamtsumme neu berechnen
+        $inquiry->update([
+            'total_estimated_price' => $inquiry->items()->get()->sum(function ($i) {
+                return $i->price_at_time * $i->quantity;
+            }),
+        ]);
+
+        return back()->with('success', 'Sonstiges-Position erfolgreich hinzugefügt.');
+    }
+
+    public function deleteItem(Request $request, Inquiry $inquiry, \App\Models\InquiryItem $item)
+    {
+        // Sicherstellen, dass das Item zu dieser Anfrage gehört
+        if ($item->inquiry_id !== $inquiry->id) {
+            abort(404);
+        }
+
+        $item->delete();
+
+        // Gesamtsumme neu berechnen
+        $inquiry->update([
+            'total_estimated_price' => $inquiry->items()->get()->sum(function ($i) {
+                return $i->price_at_time * $i->quantity;
+            }),
+        ]);
+
+        return back()->with('success', 'Position erfolgreich gelöscht.');
+    }
+
     public function destroy(Inquiry $inquiry)
     {
         $inquiry->delete();

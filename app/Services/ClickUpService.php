@@ -14,7 +14,6 @@ class ClickUpService
 
     public function __construct()
     {
-        // نستدعي التوكن من الكونفج الذي يعتمد بدوره على .env
         $this->apiKey = config('services.clickup.token') ?? '';
         if (empty($this->apiKey)) {
             Log::warning('ClickUpService: API key is missing.');
@@ -37,13 +36,11 @@ class ClickUpService
         }
 
         try {
-            // إرسال الطلب لـ ClickUp API
             $response = Http::withHeaders([
                 'Authorization' => $this->apiKey,
                 'Content-Type' => 'application/json',
             ])->get("{$this->baseUrl}/task/{$taskId}");
 
-            // التحقق من نجاح الرد
             if ($response->successful()) {
                 $data = $response->json();
 
@@ -53,7 +50,6 @@ class ClickUpService
                 ];
             }
 
-            // التعامل مع الأخطاء وإرسالها للسجل (Rate limits, Not Found, etc.)
             $status = $response->status();
             $body = $response->body();
 

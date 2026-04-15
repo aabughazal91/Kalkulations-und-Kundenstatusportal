@@ -230,7 +230,7 @@ class ChatBotController extends Controller
                 $totalEstimate += $module->price;
                 $selectedModules[] = ['module' => $module, 'qty' => 1, 'customer_choice' => 'Ja'];
             } elseif ($module->type === 'select') {
-                $options = is_array($module->options) ? $module->options : json_decode($module->options, true) ?? [];
+                $options = is_array($module->options) ? $module->options : (json_decode((string) $module->options, true) ?? []);
 
                 if (! empty($options)) {
                     // DB-driven logic
@@ -397,12 +397,12 @@ class ChatBotController extends Controller
             ->firstOrFail();
 
         // Temporarily commented out for testing HTML/CSS
-        $pdf = app('dompdf.wrapper');
-        $pdf->loadView('pdf.quote', compact('inquiry'));
-        return $pdf->download("angebot-{$quoteNumber}.pdf");
+        // $pdf = app('dompdf.wrapper');
+        // $pdf->loadView('pdf.quote', compact('inquiry'));
+        // return $pdf->download("angebot-{$quoteNumber}.pdf");
 
         // for rapid CSS testing:
-        //return view('pdf.quote', compact('inquiry'));
+        return view('pdf.quote', compact('inquiry'));
     }
 
     public function embeddedPdf($quoteNumber)

@@ -23,9 +23,9 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Admin User',
                 'password' => Hash::make('test1234'),
-                'is_admin' => true,
                 'role' => 'admin',
                 'is_confirmed' => true,
+                'email_verified_at' => now(),
             ]
         );
 

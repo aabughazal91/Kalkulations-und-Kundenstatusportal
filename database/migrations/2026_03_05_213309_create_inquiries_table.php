@@ -13,12 +13,12 @@ return new class extends Migration
     {
        Schema::create('inquiries', function (Blueprint $table) {
             $table->id();
-            $table->string('quote_number')->unique(); // التنسيق الذي اخترته BOT-YYYYMMDD...
+            $table->string('quote_number')->unique(); 
             $table->string('session_id')->nullable(); 
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null'); 
-            $table->decimal('total_estimated_price', 10, 2); // [cite: 6]
-            $table->string('pdf_path')->nullable(); // [cite: 7]
-            $table->string('status')->default('pending'); // 
+            $table->decimal('total_estimated_price', 10, 2); 
+            $table->string('pdf_path')->nullable(); 
+            $table->string('status')->default('pending'); 
             $table->timestamps();
         });
     }

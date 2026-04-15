@@ -8,18 +8,12 @@ use Illuminate\Http\Request;
 
 class PriceModuleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $modules = PriceModule::orderBy('id', 'asc')->get();
         return view('admin.price-modules.index', compact('modules'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         $module = new PriceModule(); // For binding the form
