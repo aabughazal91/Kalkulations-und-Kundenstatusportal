@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name', 'Laravel') }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+
     <link rel="stylesheet" href="{{ asset('css/welcome.css') }}">
 </head>
 <body class="min-vh-100 position-relative overflow-hidden">
@@ -37,7 +39,7 @@
         <div class="d-flex justify-content-center">
             <img src="{{ asset('logo.png') }}"
                  alt="MusterAgentur"
-                 style="height: 160px; width:auto;">
+                 style="height: 50px; width:120px;">
         </div>
         <div class="container py-3">
             <div class="row align-items-center min-vh-100">

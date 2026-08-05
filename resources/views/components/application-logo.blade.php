@@ -1,1 +1,1 @@
-<img src="{{ asset('logo.png') }}" alt="Muster Firma" style=" height: 100px; max-width: 250px;">
+<img src="{{ asset('logo.png') }}" alt="Muster Firma" style=" height: 50px; width: 150px;">
