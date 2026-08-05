@@ -166,11 +166,11 @@ body {
             <td>
                 <img src="{{ public_path('logo.png') }}" class="logo">
                 <div class="company">
-                    Webdesign & Digitalisierung<br>
-                    Bloherfelder Str. 71<br>
-                    26129 Oldenburg<br>
+                    Muster Firma<br>
+                    Muster Str. 71<br>
+                    26129 Musterstadt<br>
                     0441 18018566<br>
-                    info@agentur-77.de
+                    info@muster.de
                 </div>
             </td>
 
@@ -234,7 +234,7 @@ body {
     Diese Kalkulation ist unverbindlich und dient zur Orientierung.<br>
     
     ** Für zukünftige fragen bitte angebotnummer angeben: <strong>{{ $inquiry->quote_number }}</strong> **<br>
-     <a href="https://www.agentur-77.de/designvorschlag/#kontakt">
+     <a href="#">
         Für eine detaillierte Beratung und ein maßgeschneidertes Angebot kontaktieren Sie uns gerne.
     </a>
     

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>agentur-77 Chatbot</title>
+  <title>MusterAgentur Chatbot</title>
   <link rel="stylesheet" href="{{ asset('css/chatbot.css') }}">
 </head>
 <body>
   
   <div class="box">
-    <div class="header">agentur-77 kostenrechner</div>
+    <div class="header">MusterAgentur kostenrechner</div>
 
     <div id="chat" class="chat">
       <div class="msg bot">{{ $welcome }}</div>

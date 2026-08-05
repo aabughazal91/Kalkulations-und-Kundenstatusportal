@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('chatbot_quotes', function (Blueprint $table) {
            $table->id();
-            $table->string('quote_number')->unique(); // للرجوع إليه في الـ PDF [cite: 7]
-            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null'); // ربط العميل 
-            $table->json('answers'); // تفاصيل الاختيارات 
-            $table->decimal('total_estimate', 10, 2); // رفع الخانات لـ 10 احتياطاً
-            $table->string('status')->default('pending'); // لإدارة الطلب من الأدمن [cite: 10]
-            $table->string('pdf_path')->nullable(); // لتخزين مسار الملف المولد [cite: 7]
+            $table->string('quote_number')->unique(); // For reference in the PDF [cite: 7]
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null'); // Link customer
+            $table->json('answers'); // Choice details
+            $table->decimal('total_estimate', 10, 2); // Increase scale/precision to 10 as precaution
+            $table->string('status')->default('pending'); // For admin request management [cite: 10]
+            $table->string('pdf_path')->nullable(); // Store generated file path [cite: 7]
             $table->timestamps();
         });
     }

@@ -13,25 +13,25 @@ class ClickUpMappingController extends Controller
     }
 
     /**
-     * ربط طلب (Inquiry) بمهمة ClickUp (Task)
+     * Link Inquiry with ClickUp Task
      * @param Request $request
      */
     public function store(Request $request) 
     {
-        // 1. Validation: التأكد من وجود inquiry_id و clickup_task_id
-        // 2. إنشاء سجل في جدول clickup_mappings
-        // 3. استدعاء الخدمة لجلب الحالة فوراً (Initial Sync)
-        // 4. إرجاع استجابة بنجاح العملية أو فشلها
+        // 1. Validation: Ensure inquiry_id and clickup_task_id exist
+        // 2. Create record in clickup_mappings table
+        // 3. Call service to fetch status immediately (Initial Sync)
+        // 4. Return response with success or failure of the process
     }
 
     /**
-     * تحديث الحالة يدوياً من لوحة التحكم (Manual Sync)
+     * Update status manually from dashboard (Manual Sync)
      * @param int $mappingId
      */
     public function syncNow(int $mappingId) 
     {
-        // 1. العثور على سجل الـ Mapping
-        // 2. طلب البيانات الجديدة من ClickUpService
-        // 3. تحديث قاعدة البيانات (Status, last_synced_at)
+        // 1. Find Mapping record
+        // 2. Request new data from ClickUpService
+        // 3. Update database (Status, last_synced_at)
     }
 }

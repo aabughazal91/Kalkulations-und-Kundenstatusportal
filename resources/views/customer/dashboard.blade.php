@@ -48,7 +48,7 @@
         </div>
     </div>
 
-    {{-- قسم حالة المشروع النشط (ClickUp) --}}
+    {{-- Active project status section (ClickUp) --}}
     @php $activeInquiry = $inquiries->whereNotNull('clickUpMapping')->first(); @endphp
     
     @if($activeInquiry && $activeInquiry->clickUpMapping)
@@ -96,7 +96,7 @@
     </div>
     @endif
 
-    {{-- جدول كافة الطلبات --}}
+    {{-- All requests table --}}
     <div class="card shadow-sm border-0">
         <div class="card-header bg-white border-0 py-3">
             <h5 class="mb-0 fw-bold">Meine Anfragen & Angebote</h5>

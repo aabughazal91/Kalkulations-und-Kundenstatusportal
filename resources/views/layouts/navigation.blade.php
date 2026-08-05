@@ -17,7 +17,7 @@
                     </a>
                 </li>
             </ul>
-            <img src="{{ asset('logo.png') }}" alt="agentur-77" style=" height: 50px; max-width: 250px;">
+            <img src="{{ asset('logo.png') }}" alt="MusterAgentur" style=" height: 50px; max-width: 250px;">
             <!-- Settings Dropdown -->
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item dropdown">

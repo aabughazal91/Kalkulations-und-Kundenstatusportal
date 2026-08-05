@@ -35,8 +35,8 @@
             </nav>
         @endif
         <div class="d-flex justify-content-center">
-            <img src="{{ asset('logo-white.png') }}"
-                 alt="agentur-77"
+            <img src="{{ asset('logo.png') }}"
+                 alt="MusterAgentur"
                  style="height: 160px; width:auto;">
         </div>
         <div class="container py-3">

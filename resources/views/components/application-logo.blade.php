@@ -1,1 +1,1 @@
-<img src="{{ asset('logo-white.png') }}" alt="agentur-77" style=" height: 100px; max-width: 250px;">
+<img src="{{ asset('logo.png') }}" alt="Muster Firma" style=" height: 100px; max-width: 250px;">

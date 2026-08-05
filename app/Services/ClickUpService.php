@@ -63,7 +63,7 @@ class ClickUpService
 
             return null;
         } catch (Exception $e) {
-            // التعامل مع انقطاع الإنترنت أو أخطاء السيرفر (مهم للـ IHK)
+            // Handle internet disconnection or server errors (important for IHK)
             Log::error("ClickUpService: Exception while fetching task {$taskId}. Message: ".$e->getMessage());
 
             return null;

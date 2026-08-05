@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('inquiry_id')->constrained()->onDelete('cascade');
             $table->foreignId('price_module_id')->constrained()->onDelete('restrict');
             $table->string('customer_choice')->nullable();
-            $table->decimal('price_at_time', 10, 2); // لضمان ثبات سعر العرض القديم
+            $table->decimal('price_at_time', 10, 2); // To ensure stability of the old quote price
             $table->integer('quantity')->default(1);
             $table->timestamps();
         });

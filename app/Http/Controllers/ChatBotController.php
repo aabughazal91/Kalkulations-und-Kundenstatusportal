@@ -7,20 +7,20 @@ use App\Models\InquiryItem;
 use App\Models\PriceModule;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str; // تأكد من تثبيت dompdf
+use Illuminate\Support\Str; // Ensure dompdf is installed
 
 class ChatBotController extends Controller
 {
     /**
-     * عرض الصفحة الأولى وبدء الجلسة
+     * Display first page and start session
      */
     public function show(Request $request)
     {
-        // إعادة ضبط الجلسة عند البداية
+        // Reset session at start
         $request->session()->put('chatbot.step', 0);
         $request->session()->put('chatbot.answers', []);
 
-        // جلب أول سؤال ديناميكياً من قاعدة البيانات
+        // Dynamically fetch first question from database
         $firstModule = PriceModule::where('is_active', true)->orderBy('id', 'asc')->first();
 
         if (! $firstModule) {
@@ -49,7 +49,7 @@ class ChatBotController extends Controller
             'message' => ['required', 'string', 'max:200'],
         ]);
 
-        // جلب قائمة الموديلات النشطة من قاعدة البيانات
+        // Fetch list of active modules from database
         $modules = PriceModule::where('is_active', true)->orderBy('id', 'asc')->get();
         $stepIndex = (int) $request->session()->get('chatbot.step', 0);
         $answers = (array) $request->session()->get('chatbot.answers', []);
@@ -61,7 +61,7 @@ class ChatBotController extends Controller
             ]);
         }
 
-        // التأكد من وجود خطوات متبقية
+        // Ensure remaining steps exist
         if ($stepIndex >= $modules->count()) {
             return $this->finalizeInquiry($request);
         }
@@ -69,7 +69,7 @@ class ChatBotController extends Controller
         $currentModule = $modules[$stepIndex];
         $userMsg = trim(mb_strtolower($request->input('message')));
 
-        // تحويل الموديل إلى "خطوة" للفحص (الفحص هنا يعتمد على نعم/لا غالباً)
+        // Transform module to "step" for validation (validation here usually depends on yes/no)
         $stepData = $this->transformModuleToStep($currentModule);
         [$ok, $value, $error] = $this->parseAnswer($stepData, $userMsg);
 
@@ -83,19 +83,19 @@ class ChatBotController extends Controller
             ], 422);
         }
 
-        // حفظ الإجابة
+        // Save answer
         $answers[$currentModule->key] = $value;
         $request->session()->put('chatbot.answers', $answers);
 
         $stepIndex++;
         $request->session()->put('chatbot.step', $stepIndex);
 
-        // إذا وصلنا للنهاية -> حفظ البيانات وتوليد الـ PDF
+        // If we reached the end -> save data and generate PDF
         if ($stepIndex >= $modules->count()) {
             return $this->finalizeInquiry($request);
         }
 
-        // إرسال السؤال التالي
+        // Send next question
         $nextModule = $modules[$stepIndex];
         $nextStep = $this->transformModuleToStep($nextModule);
 
@@ -126,7 +126,7 @@ class ChatBotController extends Controller
     }
 
     /**
-     * تحويل بيانات الموديل من DB إلى تنسيق يفهمه الـ Frontend
+     * Transform module data from DB to format understood by Frontend
      */
     private function transformModuleToStep($module)
     {
@@ -135,7 +135,7 @@ class ChatBotController extends Controller
                 'key' => $module->key,
                 'question' => sprintf(config('chatbot.quantity_question'), $module->label_de),
                 'description' => $module->description,
-                'type' => 'number', // سيستخدم الـ Frontend حقل إدخال رقمي
+                'type' => 'number', // Frontend will use numeric input field
                 'min' => 1,
                 'max' => 50,
             ];
@@ -208,7 +208,7 @@ class ChatBotController extends Controller
     }
 
     /**
-     * إنهاء الطلب وحفظه في قاعدة البيانات
+     * End request and save to database
      */
     private function finalizeInquiry(Request $request)
     {
@@ -216,7 +216,7 @@ class ChatBotController extends Controller
         $totalEstimate = 0;
         $selectedModules = [];
 
-        // المرحلة الأولى: الفلترة وحساب السعر الإجمالي
+        // Phase 1: Filtering and calculating total price
         foreach ($answers as $key => $value) {
             $module = PriceModule::where('key', $key)->first();
             if (! $module) {
@@ -287,7 +287,7 @@ class ChatBotController extends Controller
             }
         }
 
-        // المرحلة الثانية: إنشاء الاستفسار الرئيسي (Inquiry)
+        // Phase 2: Creating main Inquiry
         $quoteNumber = 'BOT-'.date('Ymd').'-'.strtoupper(Str::random(4));
         $inquiry = Inquiry::create([
             'quote_number' => $quoteNumber,
@@ -297,7 +297,7 @@ class ChatBotController extends Controller
             'status' => 'pending',
         ]);
 
-        // المرحلة الثالثة: حفظ العناصر المختارة فقط في الجدول الوسيط
+        // Phase 3: Save selected items in intermediate table
         foreach ($selectedModules as $item) {
             InquiryItem::create([
                 'inquiry_id' => $inquiry->id,

@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('clickup_mappings', function (Blueprint $table) {
             $table->id();
-            // ربط الاستفسار/المشروع المحلي
+            // Link local inquiry/project
             $table->foreignId('inquiry_id')->constrained()->onDelete('cascade'); 
             
-            // بيانات ClickUp (تُخزن كنصوص لأنها تأتي من API خارجي)
-            $table->string('clickup_task_id')->unique(); // المعرف الفريد للمهمة في ClickUp [cite: 9]
-            $table->string('clickup_status_name')->nullable(); // الحالة الحالية (مثلاً: "In Progress") [cite: 39]
+            // ClickUp data (stored as text because it comes from external API)
+            $table->string('clickup_task_id')->unique(); // Unique identifier of the task in ClickUp [cite: 9]
+            $table->string('clickup_status_name')->nullable(); // Current status (e.g., "In Progress") [cite: 39]
             
-            // بيانات المزامنة والتحكم
-            $table->timestamp('last_synced_at')->nullable(); // وقت آخر تحديث ناجح من الـ API [cite: 21]
-            $table->json('raw_api_response')->nullable(); // اختياري: لتخزين آخر رد JSON لغايات الـ Debugging [cite: 32]
+            // Sync and control data
+            $table->timestamp('last_synced_at')->nullable(); // Time of last successful update from the API [cite: 21]
+            $table->json('raw_api_response')->nullable(); // Optional: to store the last JSON response for Debugging purposes [cite: 32]
     
             $table->timestamps();
         });

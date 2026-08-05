@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Inquiry;
 use App\Models\ClickUpMapping;
-use App\Models\User; // إضافة موديل المستخدم
+use App\Models\User; // Add User model
 use Illuminate\Http\Request;
-use Illuminate\Support\Str; // لتوليد كلمة سر عشوائية
+use Illuminate\Support\Str; // To generate random password
 use App\Mail\WelcomeCustomerMail;
 use Illuminate\Support\Facades\Mail;
 
@@ -15,7 +15,7 @@ class InquiryController extends Controller
 {
     public function index()
     {
-        // تم إضافة 'user' للـ eager loading لعرض صاحب الطلب في الجدول
+        // Added 'user' to eager loading to display request owner in table
         $inquiries = Inquiry::with(['clickUpMapping', 'user'])->orderBy('created_at', 'desc')->paginate(20);
         return view('admin.inquiries.index', compact('inquiries'));
     }
@@ -27,7 +27,7 @@ class InquiryController extends Controller
     }
 
     /**
-     * ربط الطلب بمستخدم (سواء موجود مسبقاً أو جديد)
+     * Link request to user (existing or new)
      */
     public function linkUser(Request $request, Inquiry $inquiry)
     {
@@ -39,7 +39,7 @@ class InquiryController extends Controller
         $identifier = $request->identifier;
         $isEmail = filter_var($identifier, FILTER_VALIDATE_EMAIL);
 
-        $user = User::where('email', $identifier)->orWhere('username', $identifier)->first();
+        $user = User::where('email', '=', $identifier, 'and')->orWhere('username', '=', $identifier)->first();
 
         if ($user) {
             $msg = "Bestehender Kunde ({$user->name}) erfolgreich verknüpft!";
@@ -49,19 +49,19 @@ class InquiryController extends Controller
                 return back()->with('error', 'Benutzer wurde nicht gefunden. Um einen neuen Benutzer zu erstellen, geben Sie bitte eine gültige E-Mail-Adresse ein.');
             }
 
-            // توليد كلمة سر عشوائية
+            // Generate random password
             $plainPassword = Str::random(10);
 
             $user = User::create([
                 'name'         => $request->name ?? 'Kunde',
                 'email'        => $identifier,
-                'username'     => explode('@', $identifier)[0] . rand(10, 99), // اسم مستخدم افتراضي من الإيميل
+                'username'     => explode('@', $identifier)[0] . rand(10, 99), // Default username from email
                 'password'     => bcrypt($plainPassword),
                 'role'         => 'customer',
                 'is_confirmed' => true
             ]);
 
-            // إرسال الإيميل الترحيبي للعميل
+            // Send welcome email to customer
             try {
                 Mail::to($user->email)->send(new WelcomeCustomerMail($user, $plainPassword));
                 $msg = "Neuer Kunde erstellt und verknüpft! Eine Willkommens-E-Mail wurde an {$user->email} gesendet.";
@@ -81,7 +81,7 @@ class InquiryController extends Controller
             'status' => 'required|in:pending,confirmed,cancelled'
         ]);
 
-        // منطق إضافي: لا يمكن تأكيد طلب (Confirmed) بدون وجود مستخدم مرتبط
+        // Additional logic: Cannot confirm request without associated user
         if ($request->status === 'confirmed' && !$inquiry->user_id) {
             return back()->with('error', 'Bitte verknüpfen Sie zuerst einen Benutzer, bevor Sie den Status auf "Confirmed" setzen.');
         }
@@ -99,12 +99,12 @@ class InquiryController extends Controller
             'clickup_task_id' => 'required|string'
         ]);
 
-        // استخدام updateOrCreate لضمان وجود سجل واحد فقط لكل Inquiry [cite: 46]
+        // Use updateOrCreate to ensure only one record per Inquiry [cite: 46]
         ClickUpMapping::updateOrCreate(
             ['inquiry_id' => $inquiry->id],
             [
                 'clickup_task_id' => $request->clickup_task_id,
-                'last_synced_at' => null // تصفير وقت المزامنة ليقوم الـ Scheduler بجلب البيانات فوراً
+                'last_synced_at' => null // Reset sync time so Scheduler fetches data immediately
             ]
         );
 

@@ -18,30 +18,30 @@ class ClickUpController extends Controller
     }
 
     /**
-     * دالة الربط (يستخدمها الأدمن فقط)
+     * Link function (admin only)
      */
     public function assignTask(Request $request)
     {
-        // التحقق من صحة البيانات
+        // Validate data
         $request->validate([
             'inquiry_id' => ['required', 'exists:inquiries,id'],
             'clickup_task_id' => ['required', 'string'],
         ]);
 
         $inquiryId = $request->input('inquiry_id');
-        $taskId = ltrim($request->input('clickup_task_id'), '#'); // إزالة الهاشتاج إذا كان موجوداً
+        $taskId = ltrim($request->input('clickup_task_id'), '#'); // Remove hashtag if present
 
-        // جلب الحالة لأول مرة عن طريق السيرفر للتأكد من صحة رقم التاسك
+        // Fetch status for first time via server to verify task ID
         $taskData = $this->clickUpService->getTaskStatus($taskId);
 
         if (!$taskData) {
-            // معالجة الأخطاء (IHK requirement)
+            // Error handling (IHK requirement)
             return back()->withErrors([
                 'clickup_error' => 'Die Aufgabe konnte nicht von ClickUp abgerufen werden. Bitte überprüfen Sie die Aufgaben-ID und Ihre Internetverbindung.'
             ]);
         }
 
-        // إنشاء أو تحديث السجل في جدول clickup_mappings
+        // Create or update record in clickup_mappings table
         ClickUpMapping::updateOrCreate(
             ['inquiry_id' => $inquiryId],
             [
@@ -56,7 +56,7 @@ class ClickUpController extends Controller
     }
 
     /**
-     * دالة المزامنة اليدوية أو التلقائية (Scheduler)
+     * Manual or automatic sync function (Scheduler)
      */
     public function syncStatus()
     {
@@ -75,13 +75,13 @@ class ClickUpController extends Controller
                 ]);
                 $syncedCount++;
             } else {
-                // إذا فشل الاتصال بواحدة من المهام، نستمر مع الباقي ونسجل الخطأ
+                // If connection fails for a task, continue with the rest and log the error
                 Log::warning("ClickUpController: Failed to sync task ID {$mapping->clickup_task_id} for inquiry {$mapping->inquiry_id}");
                 $failedCount++;
             }
         }
 
-        // في حال تم الاستدعاء عبر متصفح أو API يدوي، نرجع نتيجة
+        // If called via browser or manual API, return result
         if (request()->wantsJson()) {
             return response()->json([
                 'message' => 'Sync completed',

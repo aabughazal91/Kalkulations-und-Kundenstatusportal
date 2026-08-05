@@ -43,7 +43,7 @@
             <nav class="navbar navbar-expand-lg navbar-light navbar-custom px-4 py-3">
                 <div class="container-fluid pl-0">
                     <span class="navbar-brand mb-0 h1">@yield('header_title', 'Kunden Dashboard')</span>
-                    <img src="{{ asset('logo.png') }}" alt="">
+                    <img src="{{ asset('') }}" alt="">
                     <div class="d-flex">
                         <span class="navbar-text">
                             Eingeloggt als: <strong>{{ auth()->user()->name }}</strong>

@@ -15,7 +15,7 @@ class Inquiry extends Model
         return $this->hasMany(InquiryItem::class);
     }
 
-    // علاقة غير مباشرة لجلب الموديلات المختارة فوراً
+    // Indirect relationship to fetch selected models immediately
     public function modules()
     {
         return $this->belongsToMany(PriceModule::class, 'inquiry_items');

@@ -31,7 +31,7 @@ class SyncClickUpStatus extends Command
     {
         Log::info('Starting ClickUp status sync...');
 
-        // 1. جلب جميع السجلات التي تحتاج تحديث
+        // 1. Fetch all records that need update
         $mappings = ClickUpMapping::all();
 
         if ($mappings->isEmpty()) {
@@ -44,7 +44,7 @@ class SyncClickUpStatus extends Command
             try {
                 Log::info("Syncing Task ID: {$mapping->clickup_task_id}");
 
-                // 2. الاتصال بالـ API
+                // 2. Connect to the API
                 $response = $clickUpService->getTaskStatus($mapping->clickup_task_id);
 
                 if (!$response || empty($response['status_name'])) {
@@ -56,7 +56,7 @@ class SyncClickUpStatus extends Command
 
                 $newStatus = $response['status_name'];
 
-                // 3. تحديث قاعدة البيانات
+                // 3. Update database
                 $mapping->clickup_status_name = $newStatus;
                 $mapping->last_synced_at = Carbon::now();
                 $mapping->save();
@@ -64,10 +64,10 @@ class SyncClickUpStatus extends Command
                 Log::info("Task {$mapping->clickup_task_id} updated successfully. Status: {$newStatus}");
             } catch (\Exception $e) {
 
-                // 4. معالجة حالات الفشل دون إيقاف الـ Loop
+                // 4. Handle failure cases without stopping the Loop
                 Log::error("Failed syncing Task ID {$mapping->clickup_task_id}: " . $e->getMessage());
 
-                // تحديث وقت آخر محاولة مزامنة حتى لو فشل
+                // Update last sync attempt time even if it failed
                 $mapping->last_synced_at = Carbon::now();
                 $mapping->save();
 

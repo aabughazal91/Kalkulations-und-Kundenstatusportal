@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'welcome' => 'Hallo! Ich bin agentur-77 Chat assistant. Ich helfe Ihnen bei der Kostenschätzung.',
+    'welcome' => 'Hallo! Ich bin MusterAgentur Chat assistant. Ich helfe Ihnen bei der Kostenschätzung.',
     'first_message' => 'Als Erstes sollten Sie den Projekttyp auswählen',
     'no_modules_error' => 'Keine aktiven Module verfügbar.',
     'fallback_welcome' => 'Hallo! Ich bin der Chatbot.',

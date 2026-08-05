@@ -17,8 +17,26 @@
 /public/hot
 /public/storage
 /storage/*.key
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/app/public/*
+/storage/logs/*
 /storage/pail
 /vendor
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Scratch and local debug files
+/build.log
+/build_output.txt
+/confirm_users.php
+/debug.json
+/debug.php
+/debug_utf8.json
+/et --hard HEAD@{1}
+/get_modules.php
+/modules_output.json
+/test-mail.php

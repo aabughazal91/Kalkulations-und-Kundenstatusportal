@@ -16,11 +16,11 @@ return new class extends Migration
             $table->string('key')->unique();
             $table->string('label_de');
             $table->text('description')->nullable();
-            $table->decimal('price', 10, 2); // السعر الأساسي لهذه الميزة
+            $table->decimal('price', 10, 2);
             $table->string('type')->default('boolean');
              $table->json('options')->nullable();
-            $table->string('category');      // لتصنيف الأسئلة (Backend, Frontend, API)
-            $table->boolean('is_active'); // لتعطيل ميزة مؤقتاً دون حذفها
+            $table->string('category');      
+            $table->boolean('is_active');             
             $table->timestamps();
 
         });

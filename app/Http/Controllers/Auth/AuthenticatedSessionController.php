@@ -24,15 +24,15 @@ class AuthenticatedSessionController extends Controller
      */
    public function store(LoginRequest $request): RedirectResponse
 {
-    // 1. تحديد ما إذا كان المدخل إيميل أم اسم مستخدم
-    $login = $request->input('login'); // سنقوم بتغيير اسم الحقل في واجهة الـ Blade لاحقاً إلى login
+    // 1. Determine if input is email or username
+    $login = $request->input('login'); // We will change the field name in the Blade view later to 'login'
     $fieldType = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-    // 2. دمج الحقل الصحيح في الطلب ليتمكن Breeze من معالجته
+    // 2. Merge correct field into request so Breeze can handle it
     $request->merge([$fieldType => $login]);
 
-    // 3. محاولة تسجيل الدخول
-    // ملاحظة: يجب تعديل دالة authenticate() في LoginRequest أو القيام بالتحقق هنا
+    // 3. Attempt login
+    // Note: Must modify authenticate() in LoginRequest or perform check here
     if (! Auth::attempt($request->only($fieldType, 'password'), $request->boolean('remember'))) {
         return back()->withErrors([
             'login' => __('auth.failed'),
@@ -47,7 +47,7 @@ class AuthenticatedSessionController extends Controller
 
     $request->session()->regenerate();
 
-    // 5. توجيه المستخدم حسب دوره (Admin -> Dashboard, Customer -> My Project)
+    // 5. Redirect user according to role (Admin -> Dashboard, Customer -> My Project)
     if (Auth::user()->role === 'admin') {
         return redirect()->intended(route('admin.dashboard'));
     }
